@@ -1,7 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'theme/app_theme.dart';
-import '../features/dashboard/dashboard_screen.dart';
+import '../features/navigation/main_screen.dart';
 
 class OlivetApp extends StatelessWidget {
   const OlivetApp({super.key});
@@ -12,7 +12,7 @@ class OlivetApp extends StatelessWidget {
       title: 'Olivet',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const DashboardScreen(),
+      home: const MainScreen(),
     );
   }
 }
