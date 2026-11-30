@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/app_colors.dart';
 import '../../features/components/title_and_subtitle_text_component.dart';
-import '../../features/components/rectangle_with_list_component.dart';
+import '../components/rectangle_list_component/rectangle_with_list_component.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -61,9 +61,11 @@ class DashboardScreen extends StatelessWidget {
                     fontSubtitleSize: 14,
                   ),
 
-                  const SizedBox(height: 410),
+                  const SizedBox(height: 25),
 
                   RectangleListComponent(totalThings: 5),
+
+                  const SizedBox(height: 410),
 
                   // const Text(
                   //   'Your life, organized.',
