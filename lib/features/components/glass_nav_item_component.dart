@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 
 class GlassNavItem {
@@ -33,7 +34,7 @@ class GlassNavBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(36),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha:isDark ? 0.4 : 0.12),
+              color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.12),
               blurRadius: 30,
               offset: const Offset(0, 10),
             ),
@@ -52,13 +53,13 @@ class GlassNavBar extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [
-                    Colors.white.withValues(alpha:isDark ? 0.18 : 0.55),
-                    Colors.white.withValues(alpha:isDark ? 0.06 : 0.25),
+                    Colors.white.withValues(alpha: isDark ? 0.18 : 0.55),
+                    Colors.white.withValues(alpha: isDark ? 0.06 : 0.25),
                   ],
                 ),
                 // Borde de luz
                 border: Border.all(
-                  color: Colors.white.withValues(alpha:isDark ? 0.25 : 0.7),
+                  color: Colors.white.withValues(alpha: isDark ? 0.25 : 0.7),
                   width: 1.2,
                 ),
               ),
@@ -78,9 +79,13 @@ class GlassNavBar extends StatelessWidget {
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(28),
-                            color: cs.primary.withValues(alpha: isDark ? 0.35 : 0.18),
+                            color: cs.primary.withValues(
+                              alpha: isDark ? 0.35 : 0.18,
+                            ),
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: isDark ? 0.2 : 0.6),
+                              color: Colors.white.withValues(
+                                alpha: isDark ? 0.2 : 0.6,
+                              ),
                             ),
                           ),
                         ),
@@ -105,7 +110,9 @@ class GlassNavBar extends StatelessWidget {
                                       size: 24,
                                       color: selected
                                           ? cs.primary
-                                          : cs.onSurface.withValues(alpha: 0.65),
+                                          : cs.onSurface.withValues(
+                                              alpha: 0.65,
+                                            ),
                                     ),
                                   ),
                                   const SizedBox(height: 2),
@@ -113,11 +120,14 @@ class GlassNavBar extends StatelessWidget {
                                     duration: const Duration(milliseconds: 300),
                                     style: TextStyle(
                                       fontSize: 11,
-                                      fontWeight:
-                                          selected ? FontWeight.w700 : FontWeight.w500,
+                                      fontWeight: selected
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
                                       color: selected
                                           ? cs.primary
-                                          : cs.onSurface.withValues(alpha: 0.65),
+                                          : cs.onSurface.withValues(
+                                              alpha: 0.65,
+                                            ),
                                     ),
                                     child: Text(item.label),
                                   ),

@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
@@ -12,4 +11,8 @@ class AppColors {
   static const Color secondaryText = Color(0xFF858585);
 
   static const Color border = Color(0xFFE7E7E2);
+
+  static const Color greenForest = Color(0xFF354B3B);
+
+  static const Color popupBackground = Color.fromARGB(255, 254, 253, 251);
 }

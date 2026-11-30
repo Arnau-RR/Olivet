@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../dashboard/dashboard_screen.dart';
 import '../components/glass_nav_item_component.dart';
 
@@ -29,12 +30,23 @@ class _MainScreenState extends State<MainScreen> {
         onSelected: (i) => setState(() => _selectedIndex = i),
         items: const [
           GlassNavItem(Icons.home_outlined, Icons.home_rounded, 'Home'),
-          GlassNavItem(Icons.repeat_rounded, Icons.repeat_on_rounded, 'Routines'),
-          GlassNavItem(Icons.inventory_2_outlined, Icons.inventory_2_rounded, 'Items'),
-          GlassNavItem(Icons.settings_outlined, Icons.settings_rounded, 'Settings'),
+          GlassNavItem(
+            Icons.repeat_rounded,
+            Icons.repeat_on_rounded,
+            'Routines',
+          ),
+          GlassNavItem(
+            Icons.inventory_2_outlined,
+            Icons.inventory_2_rounded,
+            'Items',
+          ),
+          GlassNavItem(
+            Icons.settings_outlined,
+            Icons.settings_rounded,
+            'Settings',
+          ),
         ],
       ),
     );
   }
 }
-
