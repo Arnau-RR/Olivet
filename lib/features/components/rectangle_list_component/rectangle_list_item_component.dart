@@ -1,25 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:olivet/models/reminders/reminder_model.dart';
 
 import '../../../app/theme/app_colors.dart';
 import '../date_badge_component.dart';
 
 class RectangleListItemComponent extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final DateTime date;
-  //final bool isDone;
+  final Reminder reminder;
 
-  const RectangleListItemComponent({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.date,
-    //this.isDone = false,
-  });
+  const RectangleListItemComponent({super.key, required this.reminder});
 
   @override
   Widget build(BuildContext context) {
+    //final categoryColor = reminder.category.color;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
@@ -32,7 +26,11 @@ class RectangleListItemComponent extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.10),
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: AppColors.primaryDark, size: 19),
+            child: Icon(
+              reminder.category.icon,
+              color: AppColors.primaryDark,
+              size: 19,
+            ),
           ),
 
           const SizedBox(width: 14),
@@ -40,7 +38,7 @@ class RectangleListItemComponent extends StatelessWidget {
           // Title
           Expanded(
             child: Text(
-              title,
+              reminder.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: GoogleFonts.manrope(
@@ -58,7 +56,7 @@ class RectangleListItemComponent extends StatelessWidget {
           const SizedBox(width: 8),
 
           // Date badge
-          DateBadgeComponent(date: date),
+          DateBadgeComponent(date: reminder.date),
         ],
       ),
     );

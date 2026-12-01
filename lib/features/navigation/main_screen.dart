@@ -23,7 +23,7 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true, // el contenido pasa por detrás de la barra (necesario para el blur)
+      extendBody: true,
       body: IndexedStack(index: _selectedIndex, children: _screens),
       bottomNavigationBar: GlassNavBar(
         selectedIndex: _selectedIndex,

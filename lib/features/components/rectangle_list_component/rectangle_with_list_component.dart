@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:olivet/mock/reminder_model_mock.dart';
+import 'package:olivet/models/reminders/reminder_model.dart';
 
 import '../title_and_subtitle_text_component.dart';
 
@@ -7,17 +8,9 @@ import '../../../app/theme/app_colors.dart';
 import 'rectangle_list_item_component.dart';
 
 class RectangleListComponent extends StatelessWidget {
-  final int totalThings;
+  final List<Reminder> reminders;
 
-  final reminders = [
-    'Water the plants',
-    'Return book to Laura',
-    'Renew Music Pro',
-    'Clean the kitchen',
-    'Change bedsheets',
-  ];
-
-  RectangleListComponent({super.key, required this.totalThings});
+  const RectangleListComponent({super.key, required this.reminders});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +27,7 @@ class RectangleListComponent extends StatelessWidget {
             children: [
               TitleSubtitleComponent(
                 title: 'Today',
-                subtitle: '$totalThings things to do',
+                subtitle: '${reminders.length} things to do',
                 fontTitleSize: 20,
                 fontSubtitleSize: 11,
                 fontTitleFamily: 'Cormorant Garamond',
@@ -68,42 +61,21 @@ class RectangleListComponent extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
 
             itemBuilder: (context, index) {
-              final reminder = reminderMock[index];
-
               return RectangleListItemComponent(
-                icon: reminder.icon,
-                title: reminder.title,
-                date: reminder.date,
+                reminder: reminders[index],
                 //isDone: reminder.isDone,
               );
             },
 
             separatorBuilder: (context, index) {
               return Divider(
-                height: 1,
+                height: 0,
                 thickness: 0.7,
                 color: AppColors.border.withValues(alpha: 0.5),
                 indent: 50,
               );
             },
           ),
-
-          // ListView.builder(
-          //   itemCount: reminders.length,
-          //   shrinkWrap: true,
-          //   physics: const NeverScrollableScrollPhysics(),
-          //   itemBuilder: (context, index) {
-          //     final reminder = reminders[index];
-
-          //     return Padding(
-          //       padding: const EdgeInsets.only(bottom: 8),
-          //       child: RectangleListItemComponent(
-          //         isDone: index % 2 == 0,
-          //         title: reminder,
-          //       ),
-          //     );
-          //   },
-          // ),
         ],
       ),
     );

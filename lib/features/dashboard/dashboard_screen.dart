@@ -1,11 +1,31 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:olivet/features/dashboard/dashboard_screen_view_model.dart';
 
 import '../../app/theme/app_colors.dart';
 import '../../features/components/title_and_subtitle_text_component.dart';
 import '../components/rectangle_list_component/rectangle_with_list_component.dart';
 
-class DashboardScreen extends StatelessWidget {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  late final DashboardViewModel viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel = DashboardViewModel();
+  }
+
+  @override
+  void dispose() {
+    viewModel.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +83,7 @@ class DashboardScreen extends StatelessWidget {
 
                   const SizedBox(height: 25),
 
-                  RectangleListComponent(totalThings: 5),
+                  RectangleListComponent(reminders: viewModel.reminders),
 
                   const SizedBox(height: 410),
 
