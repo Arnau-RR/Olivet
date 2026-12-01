@@ -22,6 +22,8 @@ class TitleSubtitleComponent extends StatelessWidget {
 
   final double spacingTitleSubtitle;
 
+  final CrossAxisAlignment crossAlignment;
+
   const TitleSubtitleComponent({
     super.key,
     //required this.icon,
@@ -36,6 +38,7 @@ class TitleSubtitleComponent extends StatelessWidget {
     this.letterSpacingTitle = 0,
     this.letterSpacingSubtitle = 0,
     this.spacingTitleSubtitle = 10,
+    this.crossAlignment = CrossAxisAlignment.start,
   });
 
   FontWeight getFontWeight(int weight) {
@@ -50,7 +53,7 @@ class TitleSubtitleComponent extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(0),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: crossAlignment,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(

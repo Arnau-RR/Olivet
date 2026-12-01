@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:olivet/models/reminders/reminder_model.dart';
 
 final today = DateTime.now();

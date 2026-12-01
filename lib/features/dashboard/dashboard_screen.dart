@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:olivet/app/loading/olivet_loading_controller.dart';
 import 'package:olivet/features/dashboard/dashboard_screen_view_model.dart';
 
 import '../../app/theme/app_colors.dart';
@@ -84,6 +85,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   const SizedBox(height: 25),
 
                   RectangleListComponent(reminders: viewModel.reminders),
+
+                  ElevatedButton(
+                    onPressed: () async {
+                      OlivetLoadingController.setLoading(true);
+
+                      await Future.delayed(const Duration(seconds: 4));
+
+                      OlivetLoadingController.setLoading(false);
+                    },
+                    child: const Text('Test Olivet Loading'),
+                  ),
 
                   const SizedBox(height: 410),
 
