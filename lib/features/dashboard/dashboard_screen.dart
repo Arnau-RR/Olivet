@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:olivet/app/loading/olivet_loading_controller.dart';
+import 'package:olivet/features/components/feature_card_component.dart';
 import 'package:olivet/features/dashboard/dashboard_screen_view_model.dart';
 
 import '../../app/theme/app_colors.dart';
@@ -15,6 +16,20 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   late final DashboardViewModel viewModel;
+
+  final List<FeatureCardModel> featureCards = [
+    const FeatureCardModel(
+      icon: Icons.credit_card_outlined,
+      title: 'Subscriptions',
+      value: '€28.90 / month',
+    ),
+    const FeatureCardModel(
+      icon: Icons.account_balance_wallet_outlined,
+      title: 'Money',
+      value: '€75 to receive',
+      isHighlighted: true,
+    ),
+  ];
 
   @override
   void initState() {
@@ -77,7 +92,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                   TitleSubtitleComponent(
                     title: 'Good morning.',
-                    subtitle: 'Everything is under control.',
+                    subtitle: 'Everything is in flow.',
                     fontTitleSize: 40,
                     fontSubtitleSize: 14,
                   ),
@@ -86,17 +101,49 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                   RectangleListComponent(reminders: viewModel.reminders),
 
-                  ElevatedButton(
-                    onPressed: () async {
-                      OlivetLoadingController.setLoading(true);
+                  const SizedBox(height: 25),
 
-                      await Future.delayed(const Duration(seconds: 4));
-
-                      OlivetLoadingController.setLoading(false);
-                    },
-                    child: const Text('Test Olivet Loading'),
+                  SizedBox(
+                    height: 110,
+                    child: Row(
+                      children: [
+                        for (int i = 0; i < featureCards.length; i++) ...[
+                          Expanded(child: FeatureCard(model: featureCards[i])),
+                          if (i != featureCards.length - 1)
+                            const SizedBox(width: 12),
+                        ],
+                      ],
+                    ),
                   ),
 
+                  // Row(
+                  //   crossAxisAlignment: CrossAxisAlignment.stretch,
+                  //   children: [
+                  //     for (int i = 0; i < featureCards.length; i++) ...[
+                  //       Expanded(
+                  //         child: FeatureCard(
+                  //           model: featureCards[i],
+                  //           onTap: () {
+                  //             // Navigate to the corresponding feature.
+                  //           },
+                  //         ),
+                  //       ),
+                  //       if (i != featureCards.length - 1)
+                  //         const SizedBox(width: 12),
+                  //     ],
+                  //   ],
+                  // ),
+
+                  // ElevatedButton(
+                  //   onPressed: () async {
+                  //     OlivetLoadingController.setLoading(true);
+
+                  //     await Future.delayed(const Duration(seconds: 4));
+
+                  //     OlivetLoadingController.setLoading(false);
+                  //   },
+                  //   child: const Text('Test Olivet Loading'),
+                  // ),
                   const SizedBox(height: 410),
 
                   // const Text(

@@ -17,6 +17,9 @@ class TitleSubtitleComponent extends StatelessWidget {
   final int fontTitleWeight;
   final int fontSubtitleWeight;
 
+  final Color fontTitleColor;
+  final Color fontSubtitleColor;
+
   final double letterSpacingTitle;
   final double letterSpacingSubtitle;
 
@@ -35,6 +38,8 @@ class TitleSubtitleComponent extends StatelessWidget {
     this.fontSubtitleFamily = 'Manrope',
     this.fontTitleWeight = 400,
     this.fontSubtitleWeight = 400,
+    this.fontTitleColor = AppColors.greenForest,
+    this.fontSubtitleColor = AppColors.greenForest,
     this.letterSpacingTitle = 0,
     this.letterSpacingSubtitle = 0,
     this.spacingTitleSubtitle = 10,
@@ -62,7 +67,7 @@ class TitleSubtitleComponent extends StatelessWidget {
               fontTitleFamily,
               fontSize: fontTitleSize,
               fontWeight: getFontWeight(fontTitleWeight),
-              color: AppColors.greenForest,
+              color: fontTitleColor,
               letterSpacing: letterSpacingTitle,
               height: 1,
             ),
@@ -76,7 +81,7 @@ class TitleSubtitleComponent extends StatelessWidget {
               fontSubtitleFamily,
               fontSize: fontSubtitleSize,
               fontWeight: getFontWeight(fontSubtitleWeight),
-              color: AppColors.greenForest,
+              color: fontSubtitleColor,
               letterSpacing: letterSpacingSubtitle,
               height: 1,
             ),
